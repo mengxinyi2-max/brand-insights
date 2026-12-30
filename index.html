@@ -33,6 +33,13 @@ section{scroll-margin-top:106px}
 article{padding:24px 4px}
 #b6>p,#b7>p{font-size:14px}
 }
+
+.caseTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0}
+.caseTabs button{min-height:44px;padding:7px 19px;border-radius:9px;color:#283743;font-weight:600;font-size:16px;border-color:#cfd9dd}
+.caseTabs button:hover{color:#00685e;background:white;border-color:#00685e}
+.caseTabs button[aria-pressed=true]{color:white;background:#00685e;border-color:#00685e}
+.caseTabs button:focus-visible{outline:2px solid #00685e;outline-offset:2px}
+@media(max-width:900px){.caseTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.caseTabs button{padding:6px 0;font-size:clamp(12px,3.6vw,16px);white-space:nowrap}}
 </style>
 <header id="top"><span>视频号互选 · 达人观察</span><small>2026.12　月报</small></header><aside><nav><a href="#s1">行业选人</a><a href="#s5">二推策略</a><a href="#s7">达人跨界</a><a href="#s8" onclick="show('全部')">视频案例</a><select id="sector" aria-label="选人与二推行业" onchange="pick(this.value);if(window.scrollY>document.querySelector('#s6').offsetTop||window.scrollY<100)location.hash='s1'"></select></nav></aside><main>
 <article><small>本月发现　 /　 本地生活 × 旅行</small><h1>一次探店，<em>让用户主动帮你传播</em></h1><p>旅行达人在本地生活行业的平均分享率与完播率均高于行业均值。把单店推荐融入半日游攻略，给用户一个转发给朋友的理由，让品牌有机会通过微信好友和群聊触达更多潜在消费者。</p><a href="#s8" onclick="show('本地生活')">看旅行达人怎么拍 →</a></article>
@@ -61,7 +68,20 @@ const qrImages=["iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAACtUlEQVR42u1cwW3
 const scan=document.createElement('dialog');scan.id='scan';document.body.append(scan)
 function zoomQR(k){scan.innerHTML='<small>微信扫一扫 · 查看原视频</small><h3>'+videos[k][2]+'</h3><img width="328" alt="视频号二维码" src="data:image/png;base64,'+qrImages[k]+'"><p>在微信内可长按图片识别二维码</p><button onclick="scan.close()">关闭</button>';scan.showModal()}
 scan.addEventListener('click',e=>{if(e.target===scan)scan.close()})
-function show(i){$('#b7').innerHTML=selector(['全部',...new Set(videos.map(x=>x[0]))],i,'show','案例行业')+'<p>点击二维码可放大。手机端可在微信内长按识别。原片可能含品牌露出。</p>'+'<div class="grid">'+videos.map(([j,t,n,h,u],k)=>i!=='全部'&&j!==i?'':'<div class="card"><small>'+j+' / '+t+'</small><h3>'+h+'</h3><p>'+n+'</p><div class="qrwrap"><button class="zoomqr" aria-label="放大 '+n+' 的二维码" onclick="zoomQR('+k+')"><img width="164" height="164" alt="'+n+' 视频二维码" src="data:image/png;base64,'+qrImages[k]+'"></button><a class="mobile" target="_blank" rel="noreferrer" href="'+u+'">微信内打开原视频 ↗</a></div></div>').join('')+'</div>'}
+const tabs=document.createElement('div')
+tabs.className='caseTabs'
+tabs.setAttribute('role','group')
+tabs.setAttribute('aria-label','案例行业')
+$('#b7').before(tabs)
+for(const name of new Set(['全部',...videos.map(v=>v[0])])){
+ const button=document.createElement('button')
+ button.textContent=name
+ button.onclick=()=>show(name)
+ tabs.append(button)
+}
+function show(i){
+ for(const button of tabs.children)button.setAttribute('aria-pressed',button.textContent===i)
+ $('#b7').innerHTML='<p>点击二维码可放大。手机端可在微信内长按识别。原片可能含品牌露出。</p>'+'<div class="grid">'+videos.map(([j,t,n,h,u],k)=>i!=='全部'&&j!==i?'':'<div class="card"><small>'+j+' / '+t+'</small><h3>'+h+'</h3><p>'+n+'</p><div class="qrwrap"><button class="zoomqr" aria-label="放大 '+n+' 的二维码" onclick="zoomQR('+k+')"><img width="164" height="164" alt="'+n+' 视频二维码" src="data:image/png;base64,'+qrImages[k]+'"></button><a class="mobile" target="_blank" rel="noreferrer" href="'+u+'">微信内打开原视频 ↗</a></div></div>').join('')+'</div>'}
 pick(keys[0]);flip('生活');show('全部');
 function mark(){let idx=1;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<=160||i===6&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)idx=Number(s.id.slice(1))});document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',i===(idx<4?0:idx<7?1:idx===7?2:3)));$('#sector').style.visibility=idx>6?'hidden':'visible'}addEventListener('scroll',mark,{passive:true});mark()
 </script></html>
