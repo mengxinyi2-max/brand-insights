@@ -112,7 +112,7 @@ details a{font-size:15px;display:block;margin:8px 0}
 .bar span{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%);font-size:13px}
 }
 </style>
-<header id="top"><span>视频号互选 · 达人观察</span><small>2026.12　月报</small></header><aside><nav><a href="#s1">行业选人</a><a href="#s5">内容复盘</a><a href="#s7">行业分布</a><a href="#s8" onclick="show('全部')">视频案例</a></nav><div id="industries" role="group" aria-label="选人与二推行业"></div></aside><main>
+<header id="top"><span>视频号互选 · 达人观察</span><small>2026.12　月报</small></header><aside><nav><a href="#s1">行业选人</a><a href="#s5">内容复盘</a><a href="#s7">行业分布</a><a href="#s8" onclick="show('全部')">视频案例</a></nav><div id="industries" role="group" aria-label="选择行业"></div></aside><main>
 <article><small>本月发现　 /　 本地生活 × 旅行</small><h1>一次探店，<em>让用户主动帮你传播</em></h1><p>旅行达人在本地生活行业的平均分享率与完播率均高于行业均值。把单店推荐融入半日游攻略，给用户一个转发给朋友的理由，让品牌有机会通过微信好友和群聊触达更多潜在消费者。</p><a href="#s8" onclick="show('本地生活')">看旅行达人怎么拍 →</a></article>
 <div id="sections"></div><footer><a href="#top">回到顶部 ↑</a>　 ·　2026.12　视频号互选</footer></main>
 <script>
@@ -138,7 +138,7 @@ chart(i);$('#b1').innerHTML=table(a)
 $('#b2').innerHTML=table(b,true)
 $('#b4').innerHTML='<div class="big">'+d+'</div><p>这是'+i+'行业里，分享率和完播率都达到行业平均水平的视频占比。复看时，留意开头怎么留住观众、哪些信息值得转发。</p>'}
 $('#s3').insertAdjacentHTML('afterend','<div class="meta">合作占比按行业内合作估算，仅展示部分分组。分享率与完播率按单条视频取平均，与同行业均值比较。</div>')
-$('#b5').innerHTML='<div class="grid">'+['提高完播率|一版先展示使用场景，另一版先展示产品，比较哪版有更多人看完。','促进分享|比较实用清单和故事叙述，观察分享率，结合评论判断转发动机。','引导行动|保留主要内容，分别测试结尾引导语。已配置组件时，再看点击率。'].map(x=>'<div class="card"><b>'+x.replace('|','</b><p>')+'</p></div>').join('')+'</div><p>每次只改一个地方，尽量让两版视频的受众和观察时间一致。以上是测试建议，本期数据无法单独判断二次推广效果。</p><details open><summary>相关操作指南</summary><a href="https://huxuan.qq.com/trade/free/help_detail?post_ids=12678" target="_blank" rel="noreferrer">合作选号指南 ↗</a>　<a href="https://huxuan.qq.com/trade/free/help_detail?post_ids=8435" target="_blank" rel="noreferrer">二次推广指南 ↗</a>　<a href="https://huxuan.qq.com/trade/free/help_detail?post_ids=12270" target="_blank" rel="noreferrer">投后数据指南 ↗</a></details>';
+$('#b5').innerHTML='<div class="grid">'+['提高完播率|一版先展示使用场景，另一版先展示产品，比较哪版有更多人看完。','促进分享|比较实用清单和故事叙述，观察分享率，结合评论判断转发动机。','引导行动|保留主要内容，分别测试结尾引导语。已配置组件时，再看点击率。'].map(x=>'<div class="card"><b>'+x.replace('|','</b><p>')+'</p></div>').join('')+'</div><p>每次只改一个地方，尽量让两版视频的受众和观察时间一致。</p><details open><summary>相关操作指南</summary><a href="https://huxuan.qq.com/trade/free/help_detail?post_ids=12678" target="_blank" rel="noreferrer">合作选号指南 ↗</a>　<a href="https://huxuan.qq.com/trade/free/help_detail?post_ids=12270" target="_blank" rel="noreferrer">投后数据指南 ↗</a></details>';
 const category=document.createElement('div')
 category.className='caseTabs'
 category.setAttribute('role','group')
